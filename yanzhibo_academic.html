@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>颜志波 — 南京大学物理学院</title>
+<style>
+  /* ===== Reset & Base ===== */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --nj-purple: #5B1A6B;
+    --nj-purple-dark: #3D0F4A;
+    --gold: #C4A35A;
+    --gold-light: #E8D5A3;
+    --text: #2D2D2D;
+    --text-secondary: #555;
+    --bg: #FAFAFA;
+    --bg-card: #FFFFFF;
+    --border: #E5E5E5;
+    --link: #6B2FA0;
+    --tag-bg: #F3EDF7;
+    --tag-text: #6B2FA0;
+    --code-bg: #F8F8F8;
+  }
+
+  body {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== Top Navigation Bar ===== */
+  .top-bar {
+    background: var(--nj-purple);
+    color: white;
+    padding: 8px 0;
+    font-size: 13px;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  .top-bar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .top-bar a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  .top-bar a:hover { color: white; }
+  .top-bar .university { font-weight: 500; letter-spacing: 1px; }
+
+  /* ===== Header / Hero ===== */
+  .header {
+    background: linear-gradient(160deg, #2D1440 0%, #4A1F5E 40%, #5B1A6B 100%);
+    color: white;
+    padding: 60px 0 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -20%;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,163,90,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 30px;
+  }
+
+  .hero {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .profile-photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    background: linear-gradient(135deg, #4A1F5E 0%, #6B2FA0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+  .profile-photo .icon {
+    font-size: 52px;
+    opacity: 0.85;
+  }
+
+  .hero-info h1 {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 4px;
+  }
+  .hero-info .name-en {
+    font-size: 18px;
+    color: rgba(255,255,255,0.7);
+    font-family: "Georgia", serif;
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+  .hero-info .title-line {
+    font-size: 15px;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    margin-bottom: 8px;
+  }
+  .hero-info .affiliation {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    line-height: 1.6;
+  }
+  .hero-info .affiliation a {
+    color: var(--gold-light);
+    text-decoration: none;
+  }
+  .hero-info .affiliation a:hover {
+    text-decoration: underline;
+  }
+
+  /* ===== Main Layout ===== */
+  .main {
+    padding: 50px 0 80px;
+  }
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 40px;
+  }
+
+  /* ===== Content Sections (Left Column) ===== */
+  .section {
+    background: var(--bg-card);
+    border-radius: 10px;
+    padding: 36px 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--nj-purple);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--gold);
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .en {
+    font-size: 12px;
+    color: #999;
+    font-weight: 400;
+    letter-spacing: 1px;
+    font-family: "Georgia", serif;
+    font-style: italic;
+  }
+
+  /* Bio */
+  .bio-text {
+    font-size: 15px;
+    color: var(--text-secondary);
+    text-indent: 2em;
+  }
+  .bio-text + .bio-text { margin-top: 12px; }
+
+  /* Education & Experience Timeline */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 16px; top: 4px; bottom: 4px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--gold), var(--border), var(--gold));
+  }
+  .timeline-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-dot {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 1;
+    font-size: 14px;
+  }
+  .timeline-content .period {
+    font-size: 12px;
+    color: var(--gold);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+  .timeline-content .desc {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .timeline-content .desc small {
+    color: #888;
+    font-size: 12px;
+  }
+
+  /* Research Interests — Detailed Layout */
+  .research-detail {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px 30px;
+    margin-bottom: 22px;
+    transition: box-shadow 0.2s;
+  }
+  .research-detail:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .research-detail:last-of-type { margin-bottom: 16px; }
+  .research-detail-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .research-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    background: var(--tag-bg);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .research-detail-header h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--nj-purple);
+    letter-spacing: 1px;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    margin-bottom: 2px;
+  }
+  .research-subtitle {
+    font-size: 12px;
+    color: #999;
+    font-family: "Georgia", "Times New Roman", serif;
+    font-style: italic;
+    margin: 0;
+  }
+  .research-detail-body {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .research-detail-body > p {
+    margin-bottom: 14px;
+  }
+  .research-subs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .research-sub-item {
+    background: #FDFBFF;
+    border-radius: 8px;
+    padding: 16px 18px;
+    border: 1px solid #EDE4F5;
+  }
+  .research-sub-item strong {
+    display: block;
+    color: var(--nj-purple);
+    font-size: 13px;
+    margin-bottom: 8px;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  .research-sub-item ul {
+    list-style: none;
+    padding: 0;
+  }
+  .research-sub-item li {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    padding: 4px 0;
+    padding-left: 14px;
+    position: relative;
+  }
+  .research-sub-item li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: bold;
+  }
+  .research-summary {
+    margin-top: 6px;
+    padding: 18px 22px;
+    background: linear-gradient(135deg, #FDFBFF 0%, #F8F4E8 100%);
+    border-radius: 10px;
+    border: 1px solid #E8D5A3;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+  .research-summary strong { color: var(--nj-purple); }
+
+  @media (max-width: 860px) {
+    .research-subs {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Publications */
+  .pub-list { list-style: none; }
+  .pub-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .pub-item:last-child { border-bottom: none; }
+  .pub-item .pub-title {
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .pub-item .pub-meta {
+    font-size: 12px;
+    color: #888;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  .pub-item .pub-meta em {
+    font-style: italic;
+    color: var(--nj-purple);
+  }
+  .pub-count {
+    margin-top: 18px;
+    padding: 14px 18px;
+    background: var(--tag-bg);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--nj-purple);
+    text-align: center;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  .pub-count strong { font-size: 22px; display: block; line-height: 1.2; }
+
+  /* ===== Sidebar (Right Column) ===== */
+  .sidebar > * {
+    background: var(--bg-card);
+    border-radius: 10px;
+    padding: 28px 26px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+
+  .sidebar-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--nj-purple);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold);
+    letter-spacing: 2px;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+
+  /* Contact Info */
+  .contact-list { list-style: none; }
+  .contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+    border-bottom: 1px dotted var(--border);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  .contact-list li:last-child { border-bottom: none; }
+  .contact-list .label-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    width: 22px;
+    text-align: center;
+  }
+  .contact-list a {
+    color: var(--link);
+    text-decoration: none;
+  }
+  .contact-list a:hover { text-decoration: underline; }
+
+  /* Metrics */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .metric-card {
+    text-align: center;
+    padding: 16px 8px;
+    background: var(--tag-bg);
+    border-radius: 8px;
+  }
+  .metric-card .number {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--nj-purple);
+    font-family: "Georgia", serif;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .metric-card .label {
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 1px;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+
+  /* Grant List */
+  .grant-list { list-style: none; }
+  .grant-item {
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding: 10px 0;
+    border-bottom: 1px dotted var(--border);
+    line-height: 1.5;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  .grant-item:last-child { border-bottom: none; }
+  .grant-item strong { color: var(--text); }
+
+  /* Journal Tags */
+  .journal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .journal-tag {
+    padding: 4px 12px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    border-radius: 20px;
+    font-size: 12px;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    letter-spacing: 0.5px;
+  }
+
+  /* Footer */
+  .footer {
+    background: var(--nj-purple-dark);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  .footer .divider-line {
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 10px;
+    vertical-align: middle;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 860px) {
+    .main-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero {
+      flex-direction: column;
+      text-align: center;
+    }
+    .research-grid {
+      grid-template-columns: 1fr;
+    }
+    .header { padding: 40px 0 35px; }
+    .hero-info h1 { font-size: 30px; }
+  }
+
+  @media print {
+    body { background: white; }
+    .header { background: white; color: black; padding: 20px 0; }
+    .header::after { display: none; }
+    .hero-info h1, .section-title { color: black; }
+    .hero-info .title-line, .hero-info .name-en,
+    .hero-info .affiliation { color: #555; }
+    .section, .sidebar > * { box-shadow: none; border: 1px solid #ddd; }
+    .top-bar, .footer { background: #eee; color: #333; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== Top Bar ====== -->
+<div class="top-bar">
+  <div class="container">
+    <span class="university">🏛 南京大学 · 物理学院</span>
+    <span>固体微结构物理国家重点实验室</span>
+  </div>
+</div>
+
+<!-- ====== Header / Hero ====== -->
+<header class="header">
+  <div class="container">
+    <div class="hero">
+      <img class="profile-photo" src="1.jpg" alt="颜志波" style="object-fit: cover;">
+      <div class="hero-info">
+        <h1>颜志波</h1>
+        <div class="name-en">Zhibo Yan</div>
+        <div class="title-line">副教授 · 硕士/博士生导师</div>
+        <div class="affiliation">
+          南京大学物理学院<br>
+          固体微结构物理国家重点实验室<br>
+          江苏省南京市汉口路22号
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ====== Main Content ====== -->
+<main class="main">
+  <div class="container">
+    <div class="main-grid">
+
+      <!-- ===== Left Column ===== -->
+      <div class="content">
+
+        <!-- 个人简介 -->
+        <section class="section" id="bio">
+          <h2 class="section-title">个人简介 <span class="en">Biography</span></h2>
+          <p class="bio-text">
+            颜志波，男，1980年生，福建永春人。南京大学物理学院副教授，硕士/博士生导师（2022年起获博导资格）。2002年本科毕业于福州大学，2011年获南京大学凝聚态物理博士学位。随后留校从事博士后研究（2011–2014），期间赴香港理工大学访问研究。2016年12月至2018年11月，获瑞典林雪平大学 VINNOVA Marie Curie 学者资助，从事钙钛矿光伏研究。2014年7月正式受聘为南京大学物理学院副教授。
+          </p>
+          <p class="bio-text">
+            颜志波博士长期从事钙钛矿氧化物与钙钛矿光伏材料的物性调控与器件物理研究，研究方向涵盖多铁性材料、忆阻效应（阻变存储器）、钙钛矿太阳能电池等领域。已在 Nature Photonics、Advanced Materials、Science Advances、Physical Review B、Applied Physics Letters 等国际权威期刊发表SCI论文130余篇，总引用3200余次，h-index 31。
+          </p>
+        </section>
+
+        <!-- 研究兴趣与方向 -->
+        <section class="section" id="research">
+          <h2 class="section-title">研究方向 <span class="en">Research Interests</span></h2>
+
+          <!-- 方向一：钙钛矿氧化物忆阻与多铁性 -->
+          <div class="research-detail">
+            <div class="research-detail-header">
+              <span class="research-icon">🔬</span>
+              <div>
+                <h3>钙钛矿氧化物中的忆阻效应与多铁性</h3>
+                <p class="research-subtitle">Perovskite Oxide Memristors &amp; Multiferroics</p>
+              </div>
+            </div>
+            <div class="research-detail-body">
+              <p>以过渡金属钙钛矿氧化物为核心体系，系统研究其电阻开关（忆阻）效应、多铁性与磁电耦合等新奇量子现象，探索其在信息存储、神经形态计算等前沿领域的器件应用。本方向是颜志波博士自研究生阶段以来的核心研究领域，已取得多项开创性成果。</p>
+              <div class="research-subs">
+                <div class="research-sub-item">
+                  <strong>🔹 代表性工作：</strong>
+                  <ul>
+                    <li>在 Co 掺杂 BaTiO₃ 铁电薄膜中发现<strong>高性能可编程阻变效应</strong>，发表于 <em>Advanced Materials</em> <strong>23</strong>, 1351 (2011)，为早期阻变存储领域的<strong>高被引工作</strong></li>
+                    <li>在 Au/BiFeO₃/SrRuO₃ 异质结中揭示<strong>温度依赖与极化调控的电阻开关行为</strong>，发表于 <em>Applied Physics Letters</em> <strong>104</strong>, 143503 (2014)</li>
+                    <li>在 YMn₁₋δO₃ 薄膜中发现<strong>单极性阻变效应</strong>，发表于 <em>Applied Physics Letters</em> <strong>96</strong>, 012103 (2010)</li>
+                    <li>于 <em>Annals of Physics</em> <strong>358</strong>, 206 (2015) 发表题为"Resistance switching memory in perovskite oxides"的<strong>综述论文</strong>，系统总结了该领域的研究进展</li>
+                  </ul>
+                </div>
+                <div class="research-sub-item">
+                  <strong>🔹 新型多铁性与磁电耦合：</strong>
+                  <ul>
+                    <li>在 GdMnO₃ 薄膜中发现<strong>自组装纳米孪晶畴诱导的新型多铁性</strong>，发表于 <em>Scientific Reports</em> <strong>4</strong>, 7019 (2014)</li>
+                    <li>首次在 Ca₃Mn₂O₇ 中<strong>直接观测到铁电性</strong>，发表于 <em>Applied Physics Letters</em> <strong>113</strong>, 022902 (2018)</li>
+                    <li>在共线反铁磁体 NdCrTiO₅ 中实现<strong>磁电相互调控</strong>，发表于 <em>Applied Physics Letters</em> <strong>113</strong>, 122901 (2018)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 方向二：阻变存储器物理与器件 -->
+          <div class="research-detail">
+            <div class="research-detail-header">
+              <span class="research-icon">💾</span>
+              <div>
+                <h3>阻变存储器（RRAM）的物理机制与器件设计</h3>
+                <p class="research-subtitle">Resistive Switching Memory: Physics &amp; Device Engineering</p>
+              </div>
+            </div>
+            <div class="research-detail-body">
+              <p>围绕金属/氧化物异质结构中的电阻开关效应，从物理机制、材料设计到器件性能开展全链条研究。本方向得到国家自然科学基金（51301084）和江苏省自然科学基金（BK20130576）的资助。</p>
+              <div class="research-subs">
+                <div class="research-sub-item">
+                  <strong>🔹 关键科学问题：</strong>
+                  <ul>
+                    <li>阻变效应的<strong>物理起源</strong>——氧空位迁移、导电细丝形成/断裂、界面肖特基势垒调控</li>
+                    <li>阻变参数的<strong>稳定性与可靠性</strong>——开关比、保持特性、耐久性、器件均一性</li>
+                    <li><strong>多值存储与模拟阻变</strong>——面向神经形态计算的突触可塑性模拟</li>
+                  </ul>
+                </div>
+                <div class="research-sub-item">
+                  <strong>🔹 重要进展：</strong>
+                  <ul>
+                    <li>基于多层金属-氧化物结构，实现了<strong>高阻态与高容态共存的存储器</strong>，发表于 <em>Scientific Reports</em> <strong>3</strong>, 2482 (2013)</li>
+                    <li>研制的"<strong>光电材料阻变特性实验仪</strong>"获第十一届全国高校物理实验教学研讨会<strong>近代物理组教学仪器评比一等奖</strong>（2022年），将科研前沿转化为本科实验教学</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 方向三：钙钛矿光伏材料与器件 -->
+          <div class="research-detail">
+            <div class="research-detail-header">
+              <span class="research-icon">☀️</span>
+              <div>
+                <h3>钙钛矿光伏材料与光电探测器件</h3>
+                <p class="research-subtitle">Perovskite Photovoltaics &amp; Optoelectronics</p>
+              </div>
+            </div>
+            <div class="research-detail-body">
+              <p>本方向始于颜志波博士在瑞典林雪平大学担任 VINNOVA Marie Curie 学者期间（2016–2018），聚焦无铅钙钛矿光伏材料的薄膜制备、缺陷调控与光电器件性能优化。近年来重点发展锡基钙钛矿（Sn-based）和银铋碘（Ag-Bi-I）体系，致力于解决铅基钙钛矿的毒性与稳定性问题。</p>
+              <div class="research-subs">
+                <div class="research-sub-item">
+                  <strong>🔹 研究体系：</strong>
+                  <ul>
+                    <li><strong>锡基钙钛矿（FASnI₃ 等）</strong>——通过有机分子钝化策略抑制 Sn²⁺→Sn⁴⁺ 氧化，提升薄膜晶体质量与光电性能</li>
+                    <li><strong>AgBiI₄ 无铅钙钛矿</strong>——通过溶剂工程与后处理调控薄膜形貌与光电特性</li>
+                    <li><strong>MAPbI₃ 经典体系</strong>——研究永久电偶极子对钙钛矿稳定性与光电性能的影响机制</li>
+                  </ul>
+                </div>
+                <div class="research-sub-item">
+                  <strong>🔹 近期进展：</strong>
+                  <ul>
+                    <li>提出<strong>苯胺三氟化硼（BBF）钝化策略</strong>，将锡基钙钛矿光电探测器的响应度从 0.89 A/W <strong>大幅提升至 2.6 A/W</strong>（波长 415–980 nm），发表于 <em>Journal of Materials Chemistry A</em> <strong>12</strong>, 11020 (2024)</li>
+                    <li>揭示永久电偶极子对 MAPbI₃ 稳定性与光电性能的影响机制，发表于 <em>Journal of Materials Chemistry C</em> (2023)</li>
+                    <li>通过异丙醇后处理有效调控 AgBiI₄ 薄膜形貌与光电特性，发表于 <em>Journal of Materials Chemistry C</em> (2022)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 方向四：热电材料 -->
+          <div class="research-detail">
+            <div class="research-detail-header">
+              <span class="research-icon">⚡</span>
+              <div>
+                <h3>过渡金属氧化物的热电输运与物性调控</h3>
+                <p class="research-subtitle">Thermoelectrics &amp; Transport in Transition Metal Oxides</p>
+              </div>
+            </div>
+            <div class="research-detail-body">
+              <p>利用电子相工程等外场调控手段，研究锰氧化物等强关联电子体系中的热电输运性质，探索提高氧化物热电转换效率的新途径。</p>
+              <div class="research-subs">
+                <div class="research-sub-item">
+                  <strong>🔹 代表性工作：</strong>
+                  <ul>
+                    <li>通过<strong>电子相工程</strong>策略在锰氧化物中实现热电性能的显著增强，发表于 <em>Journal of Applied Physics</em> <strong>124</strong>, 034501 (2018)</li>
+                    <li>在超离子导体 Ag₈SnSe₆ 中实现<strong>优异的热电性能</strong>，发表于 <em>Journal of Materials Chemistry C</em> (2016)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 方向总结 -->
+          <div class="research-summary">
+            <p><strong>研究特色：</strong>颜志波博士的研究横跨<strong>基础物理</strong>（多铁性与磁电耦合的微观机制）与<strong>应用器件</strong>（阻变存储器、钙钛矿太阳能电池、光电探测器）两个层面，形成了"材料制备 → 物性表征 → 机制理解 → 器件演示"的完整研究链条。依托南京大学固体微结构物理国家重点实验室和 PLD 实验室的平台优势，在钙钛矿氧化物与钙钛矿光伏两大材料体系中保持持续的创新产出。</p>
+          </div>
+        </section>
+
+        <!-- 教育与工作经历 -->
+        <section class="section" id="experience">
+          <h2 class="section-title">教育与学术经历 <span class="en">Education & Experience</span></h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot">📖</div>
+              <div class="timeline-content">
+                <div class="period">1998 – 2002</div>
+                <div class="desc"><strong>学士</strong>，福州大学</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">🎓</div>
+              <div class="timeline-content">
+                <div class="period">2002 – 2011</div>
+                <div class="desc"><strong>博士（凝聚态物理）</strong>，南京大学物理学院</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">🔬</div>
+              <div class="timeline-content">
+                <div class="period">2011 – 2014</div>
+                <div class="desc"><strong>博士后</strong>，南京大学物理学院</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">🌏</div>
+              <div class="timeline-content">
+                <div class="period">2013.10 – 2014.02</div>
+                <div class="desc"><strong>访问学者</strong>，香港理工大学</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">🏛</div>
+              <div class="timeline-content">
+                <div class="period">2014.07 – 至今</div>
+                <div class="desc"><strong>副教授</strong>，南京大学物理学院</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">🇸🇪</div>
+              <div class="timeline-content">
+                <div class="period">2016.12 – 2018.11</div>
+                <div class="desc">
+                  <strong>VINNOVA Marie Curie 学者</strong>，瑞典林雪平大学 (Linköping University)<br>
+                  <small>钙钛矿光伏材料研究</small>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">🎓</div>
+              <div class="timeline-content">
+                <div class="period">2022 – 至今</div>
+                <div class="desc"><strong>博士生导师</strong>，南京大学物理学院</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 代表论文 -->
+        <section class="section" id="publications">
+          <h2 class="section-title">代表论文 <span class="en">Selected Publications</span></h2>
+          <ul class="pub-list">
+            <li class="pub-item">
+              <div class="pub-title">"Photoelectric performance enhancement of Sn-based perovskites by benzylamine boron trifluoride passivation"</div>
+              <div class="pub-meta"><em>Journal of Materials Chemistry A</em>, 12, 11020 (2024)</div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-title">"The effect of permanent electric dipoles on the stability and photoelectric properties of MAPbI₃"</div>
+              <div class="pub-meta"><em>Journal of Materials Chemistry C</em>, (2023)</div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-title">"Tuning the morphology and optoelectronic properties of AgBiI₄ film through isopropanol treatment"</div>
+              <div class="pub-meta"><em>Journal of Materials Chemistry C</em>, (2022)</div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-title">"Magnetoelectric mutual-control in collinear antiferromagnetic NdCrTiO₅"</div>
+              <div class="pub-meta"><em>Applied Physics Letters</em>, 113, 12 (2018)</div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-title">"Direct observation of ferroelectricity in Ca₃Mn₂O₇"</div>
+              <div class="pub-meta"><em>Applied Physics Letters</em>, 113, 2 (2018)</div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-title">"Electronic phase engineering induced thermoelectric enhancement in manganites"</div>
+              <div class="pub-meta"><em>Journal of Applied Physics</em>, 124, 034501 (2018)</div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-title">"Resistance switching memory in perovskite oxides" <span style="color:#888;">(综述)</span></div>
+              <div class="pub-meta"><em>Annals of Physics</em>, 358, 206 (2015)</div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-title">"Novel multiferroicity in GdMnO₃ thin films with self-assembled nano-twinned domains"</div>
+              <div class="pub-meta"><em>Scientific Reports</em>, 4, 7019 (2014)</div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-title">"Temperature-dependent and polarization-tuned resistive switching in Au/BiFeO₃/SrRuO₃ junctions"</div>
+              <div class="pub-meta"><em>Applied Physics Letters</em>, 104, 143503 (2014)</div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-title">"Coexistence of high performance resistance and capacitance memory based on multilayered metal-oxide structures"</div>
+              <div class="pub-meta"><em>Scientific Reports</em>, 3, 2482 (2013)</div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-title">"High-performance programmable memory devices based on Co-doped BaTiO₃"</div>
+              <div class="pub-meta"><em>Advanced Materials</em>, 23, 1351 (2011) — 高被引</div>
+            </li>
+            <li class="pub-item">
+              <div class="pub-title">"Unipolar resistive switching effect in YMn₁₋δO₃ thin films"</div>
+              <div class="pub-meta"><em>Applied Physics Letters</em>, 96, 012103 (2010)</div>
+            </li>
+          </ul>
+          <div class="pub-count">
+            <strong>130+</strong>
+            篇SCI论文发表 | 发表在 Nat. Photon., Adv. Mater., Sci. Adv., PRB, APL, JMCA 等期刊
+          </div>
+        </section>
+
+        <!-- 科研项目 -->
+        <section class="section" id="projects">
+          <h2 class="section-title">科研项目 <span class="en">Research Grants</span></h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot">🔬</div>
+              <div class="timeline-content">
+                <div class="period">2016 – 2021</div>
+                <div class="desc">
+                  <strong>国家重点研发计划</strong><br>
+                  <small>项目批准号: 2016YFA0300101, 2016YFA0201004（参与）</small>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">🏛</div>
+              <div class="timeline-content">
+                <div class="period">2014.01 – 2016.12</div>
+                <div class="desc">
+                  <strong>国家自然科学基金 · 青年科学基金项目（主持）</strong><br>
+                  <small>项目名称: 基于金属/氧化物异质结的电阻开关稳定性及机理研究 | 批准号: 51301084</small>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">🏛</div>
+              <div class="timeline-content">
+                <div class="period">2014.07 – 2016.06</div>
+                <div class="desc">
+                  <strong>江苏省自然科学基金 · 青年基金项目（主持）</strong><br>
+                  <small>项目名称: 金属/氧化物异质结中阻变效应的稳定性研究 | 批准号: BK20130576</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== Right Sidebar ===== -->
+      <aside class="sidebar">
+
+        <!-- 联系方式 -->
+        <div class="sidebar-card" id="contact">
+          <h3 class="sidebar-title">📬 联系方式</h3>
+          <ul class="contact-list">
+            <li>
+              <span class="label-icon">📧</span>
+              <span><a href="mailto:zbyan@nju.edu.cn">zbyan@nju.edu.cn</a></span>
+            </li>
+            <li>
+              <span class="label-icon">📍</span>
+              <span>唐仲英楼 C506<br>南京大学鼓楼校区<br>南京市汉口路22号</span>
+            </li>
+            <li>
+              <span class="label-icon">🏛</span>
+              <span>南京大学物理学院<br>固体微结构物理国家重点实验室</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 学术计量 -->
+        <div class="sidebar-card" id="metrics">
+          <h3 class="sidebar-title">📊 学术计量</h3>
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="number">130+</div>
+              <div class="label">SCI 论文</div>
+            </div>
+            <div class="metric-card">
+              <div class="number">3,200+</div>
+              <div class="label">总引用</div>
+            </div>
+            <div class="metric-card">
+              <div class="number">31</div>
+              <div class="label">h-index</div>
+            </div>
+            <div class="metric-card">
+              <div class="number">230+</div>
+              <div class="label">合作者</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 荣誉获奖 -->
+        <div class="sidebar-card" id="awards">
+          <h3 class="sidebar-title">🏆 荣誉获奖</h3>
+          <ul class="grant-list">
+            <li class="grant-item">
+              <strong>教学仪器评比一等奖</strong><br>
+              第十一届全国高校物理实验教学研讨会近代物理组 (2022.08)<br>
+              <small>研制的"光电材料阻变特性实验仪"获此殊荣</small>
+            </li>
+            <li class="grant-item">
+              <strong>VINNOVA Marie Curie 学者</strong><br>
+              瑞典林雪平大学 (2016–2018)
+            </li>
+          </ul>
+        </div>
+
+        <!-- 发表期刊 -->
+        <div class="sidebar-card" id="journals">
+          <h3 class="sidebar-title">📄 发表期刊</h3>
+          <div class="journal-tags">
+            <span class="journal-tag">Nature Photonics</span>
+            <span class="journal-tag">Advanced Materials</span>
+            <span class="journal-tag">Science Advances</span>
+            <span class="journal-tag">Physical Review B</span>
+            <span class="journal-tag">Applied Physics Letters</span>
+            <span class="journal-tag">Scientific Reports</span>
+            <span class="journal-tag">J. Mater. Chem. A</span>
+            <span class="journal-tag">J. Mater. Chem. C</span>
+            <span class="journal-tag">J. Applied Physics</span>
+            <span class="journal-tag">Annals of Physics</span>
+          </div>
+        </div>
+
+        <!-- 主讲课程 -->
+        <div class="sidebar-card" id="teaching">
+          <h3 class="sidebar-title">📖 主讲课程</h3>
+          <ul class="grant-list">
+            <li class="grant-item">📐 <strong>热力学与统计物理</strong></li>
+            <li class="grant-item">📊 <strong>数据统计与分析</strong></li>
+            <li class="grant-item">🔬 <strong>大学物理实验三</strong></li>
+          </ul>
+        </div>
+
+        <!-- 所属研究组 -->
+        <div class="sidebar-card" id="group">
+          <h3 class="sidebar-title">🔗 所属课题组</h3>
+          <ul class="grant-list">
+            <li class="grant-item">
+              <strong>PLD 实验室</strong> (Lab of Physics Lightens Darkness)<br>
+              <small>刘俊明教授课题组</small>
+            </li>
+            <li class="grant-item">
+              <strong><a href="https://pld.nju.edu.cn" target="_blank">pld.nju.edu.cn</a></strong>
+            </li>
+          </ul>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<!-- ====== Footer ====== -->
+<footer class="footer">
+  南京大学物理学院 <span class="divider-line"></span> 固体微结构物理国家重点实验室 <span class="divider-line"></span> 颜志波 课题组
+  <br>
+  <small>© 2025 Zhibo Yan Research Group. 数据来源: <a href="https://physics.nju.edu.cn/szdw/qbmd/20240321/i262037.html" style="color:rgba(255,255,255,0.5);">南京大学物理学院官网</a> · <a href="https://baike.baidu.com/item/%E9%A2%9C%E5%BF%97%E6%B3%A2/19176911" style="color:rgba(255,255,255,0.5);">百度百科</a> · Scopus</small>
+</footer>
+
+</body>
+</html>
